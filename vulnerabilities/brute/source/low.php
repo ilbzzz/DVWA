@@ -3,6 +3,7 @@
 if( isset( $_GET[ 'Login' ] ) ) {
 	// Get username
 	$user = $_GET[ 'username' ];
+	$user = mysqli_real_escape_string($GLOBALS["___mysqli_ston"], $user);
 
 	// Get password
 	$pass = $_GET[ 'password' ];
@@ -23,6 +24,7 @@ if( isset( $_GET[ 'Login' ] ) ) {
 	}
 	else {
 		// Login failed
+		sleep( 2 );
 		$html .= "<pre><br />Username and/or password incorrect.</pre>";
 	}
 
