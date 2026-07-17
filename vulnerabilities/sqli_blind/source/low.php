@@ -7,6 +7,9 @@ if( isset( $_GET[ 'Submit' ] ) ) {
 
 	switch ($_DVWA['SQLI_DB']) {
 		case MYSQL:
+			// Sanitize input
+			$id = mysqli_real_escape_string($GLOBALS["___mysqli_ston"], $id);
+
 			// Check database
 			$query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";
 			try {
@@ -28,6 +31,9 @@ if( isset( $_GET[ 'Submit' ] ) ) {
 			break;
 		case SQLITE:
 			global $sqlite_db_connection;
+
+			// Sanitize input
+			$id = $sqlite_db_connection->escapeString($id);
 
 			$query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id';";
 			try {
