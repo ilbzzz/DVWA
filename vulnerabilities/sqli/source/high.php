@@ -3,10 +3,12 @@
 if( isset( $_SESSION [ 'id' ] ) ) {
 	// Get input
 	$id = $_SESSION[ 'id' ];
+	if (!is_numeric($id)) $id = 0;
 
 	switch ($_DVWA['SQLI_DB']) {
 		case MYSQL:
 			// Check database
+			$id = mysqli_real_escape_string($GLOBALS["___mysqli_ston"], $id);
 			$query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id' LIMIT 1;";
 			$result = mysqli_query($GLOBALS["___mysqli_ston"], $query ) or die( '<pre>Something went wrong.</pre>' );
 
@@ -25,6 +27,7 @@ if( isset( $_SESSION [ 'id' ] ) ) {
 		case SQLITE:
 			global $sqlite_db_connection;
 
+			$id = $sqlite_db_connection->escapeString($id);
 			$query  = "SELECT first_name, last_name FROM users WHERE user_id = '$id' LIMIT 1;";
 			#print $query;
 			try {
