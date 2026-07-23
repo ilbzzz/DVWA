@@ -9,10 +9,13 @@ if( isset( $_POST[ 'Upload' ] ) ) {
 	$uploaded_name = $_FILES[ 'uploaded' ][ 'name' ];
 	$uploaded_type = $_FILES[ 'uploaded' ][ 'type' ];
 	$uploaded_size = $_FILES[ 'uploaded' ][ 'size' ];
+	$uploaded_ext  = substr( $uploaded_name, strrpos( $uploaded_name, '.' ) + 1);
 
 	// Is it an image?
 	if( ( $uploaded_type == "image/jpeg" || $uploaded_type == "image/png" ) &&
-		( $uploaded_size < 100000 ) ) {
+		( $uploaded_size < 100000 ) &&
+		( strtolower( $uploaded_ext ) == "jpg" || strtolower( $uploaded_ext ) == "jpeg" || strtolower( $uploaded_ext ) == "png" ) &&
+		getimagesize( $_FILES[ 'uploaded' ][ 'tmp_name' ] ) ) {
 
 		// Can we move the file to the upload folder?
 		if( !move_uploaded_file( $_FILES[ 'uploaded' ][ 'tmp_name' ], $target_path ) ) {
