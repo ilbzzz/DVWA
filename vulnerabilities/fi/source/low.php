@@ -1,6 +1,1 @@
-<?php
-
-// The page we wish to display
-$file = $_GET[ 'page' ];
-
-?>
+<?php\r\n\r\n// The page we wish to display\r\n$file = $_GET[ 'page' ];\r\n\r\n// Input validation\r\nif ( !fnmatch( \"file*\", basename($file) ) && basename($file) !== \"include.php\" ) {\r\n\t// This isn't the page we want!\r\n\techo \"ERROR: File not found!\";\r\n\texit;\r\n}\r\n\r\n?>\r\n
