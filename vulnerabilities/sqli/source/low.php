@@ -4,6 +4,11 @@ if( isset( $_REQUEST[ 'Submit' ] ) ) {
 	// Get input
 	$id = $_REQUEST[ 'id' ];
 
+	// Sanitize input
+	if ( !is_numeric( $id ) ) {
+		$id = '0';
+	}
+
 	switch ($_DVWA['SQLI_DB']) {
 		case MYSQL:
 			// Check database
