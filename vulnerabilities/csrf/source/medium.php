@@ -2,7 +2,7 @@
 
 if( isset( $_GET[ 'Change' ] ) ) {
 	// Checks to see where the request came from
-	if( stripos( $_SERVER[ 'HTTP_REFERER' ] ,$_SERVER[ 'SERVER_NAME' ]) !== false ) {
+	if( isset( $_SERVER[ 'HTTP_REFERER' ] ) && parse_url( $_SERVER[ 'HTTP_REFERER' ], PHP_URL_HOST ) === $_SERVER[ 'SERVER_NAME' ] ) {
 		// Get input
 		$pass_new  = $_GET[ 'password_new' ];
 		$pass_conf = $_GET[ 'password_conf' ];
@@ -29,6 +29,7 @@ if( isset( $_GET[ 'Change' ] ) ) {
 	else {
 		// Didn't come from a trusted source
 		$html .= "<pre>That request didn't look correct.</pre>";
+		echo "That request didn't look correct.";
 	}
 
 	((is_null($___mysqli_res = mysqli_close($GLOBALS["___mysqli_ston"]))) ? false : $___mysqli_res);
