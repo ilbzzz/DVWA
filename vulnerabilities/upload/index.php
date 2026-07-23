@@ -11,7 +11,7 @@ $page[ 'page_id' ] = 'upload';
 $page[ 'help_button' ]   = 'upload';
 $page[ 'source_button' ] = 'upload';
 
-dvwaDatabaseConnect();
+
 
 $vulnerabilityFile = '';
 switch( dvwaSecurityLevelGet() ) {
