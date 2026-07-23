@@ -1,9 +1,12 @@
 <?php
 
-if( isset( $_GET[ 'Change' ] ) ) {
+if( isset( $_POST[ 'Change' ] ) ) {
+	// Check Anti-CSRF token
+	checkToken( $_REQUEST[ 'user_token' ], $_SESSION[ 'session_token' ], 'index.php' );
+
 	// Get input
-	$pass_new  = $_GET[ 'password_new' ];
-	$pass_conf = $_GET[ 'password_conf' ];
+	$pass_new  = $_POST[ 'password_new' ];
+	$pass_conf = $_POST[ 'password_conf' ];
 
 	// Do the passwords match?
 	if( $pass_new == $pass_conf ) {
@@ -26,5 +29,8 @@ if( isset( $_GET[ 'Change' ] ) ) {
 
 	((is_null($___mysqli_res = mysqli_close($GLOBALS["___mysqli_ston"]))) ? false : $___mysqli_res);
 }
+
+// Generate Anti-CSRF token
+generateSessionToken();
 
 ?>
