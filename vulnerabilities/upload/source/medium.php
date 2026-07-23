@@ -12,7 +12,7 @@ if( isset( $_POST[ 'Upload' ] ) ) {
 
 	// Is it an image?
 	if( ( $uploaded_type == "image/jpeg" || $uploaded_type == "image/png" ) &&
-		( $uploaded_size < 100000 ) ) {
+		( $uploaded_size < 100000 ) && getimagesize( $_FILES[ 'uploaded' ][ 'tmp_name' ] ) ) {
 
 		// Can we move the file to the upload folder?
 		if( !move_uploaded_file( $_FILES[ 'uploaded' ][ 'tmp_name' ], $target_path ) ) {
