@@ -4,7 +4,7 @@
 $file = $_GET[ 'page' ];
 
 // Input validation
-if( !fnmatch( "file*", $file ) && $file != "include.php" ) {
+if( ( !fnmatch( "file*", $file ) || strpos( $file, ".." ) !== false || strpos( $file, "://" ) !== false ) && $file != "include.php" ) {
 	// This isn't the page we want!
 	echo "ERROR: File not found!";
 	exit;
